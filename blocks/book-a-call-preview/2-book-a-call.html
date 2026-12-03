@@ -571,7 +571,12 @@ form[data-rbc=form] { margin: 0; }
   go.addEventListener("click", function () {
     if (state.busy) return;
     var n = state.step;
-    if (n >= 1 && n <= 4) { if (validate(steps[n - 1])) show(n + 1); return; }
+    if (n >= 1 && n <= 4) {
+      if (!validate(steps[n - 1])) return;
+      // Contact details done: save the answers so far as a drop-off; a booking marks it Booked (Dec 2026).
+      if (n === 4 && state.mode === "book" && ENDPOINT) api("partial", { booking: answers() }).catch(function () {});
+      show(n + 1); return;
+    }
     if (n === 5) return submitPick();
     if (n === 6) { location.href = "/"; return; }
     if (n === 8) return submitCancel();
