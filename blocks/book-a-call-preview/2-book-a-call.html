@@ -15,7 +15,7 @@
 
     <form novalidate data-rbc="form">
       <!-- Not for people: bots fill it, the booking service ignores anything that does. -->
-      <div class="rbc-hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="rbc-hp" aria-hidden="true"><label>Leave this box empty <input type="text" name="rbc_hp_note" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></label></div>
 
       <!-- 01 Your business -->
       <section class="rfc-step" data-step="1" tabindex="-1">
@@ -473,7 +473,7 @@ form[data-rbc=form] { margin: 0; }
       firstName: val("firstName"), lastName: val("lastName"), email: val("email"), phone: val("callKind") === "Phone call" ? val("callPhone") : val("phone"), business: val("business"),
       kind: val("kind"), services: vals("services"), software: val("software"), txRange: val("txRange"), anythingElse: val("anythingElse"),
       driver: val("driver"), source: val("source"), referredBy: val("referredBy"), callKind: val("callKind"), callAt: state.time, timeZone: state.zone,
-      referrer: document.referrer || "", company_website: val("company_website"),
+      referrer: document.referrer || "", company_website: val("rbc_hp_note"),
     };
   }
   function pickFailed(r) {
