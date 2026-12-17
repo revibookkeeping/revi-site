@@ -520,7 +520,7 @@ body .header-menu .header-menu-nav-item a, body .header-menu .header-menu-cta a 
    Offer box: added to a guide by blocks/guides/offers.js, right after the answer.
    Phone bar: built by the same script.
    It shows only on phones, only after the reader scrolls past the box, sits left of the chat bubble, and stays closed once dismissed. */
-.rds-guide-offer { background: var(--rds-surface-brand-tint); border-left: 4px solid var(--rds-brand); border-radius: var(--rds-radius-md); padding: var(--rds-space-20) var(--rds-space-24); margin: var(--rds-space-24) 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--rds-space-12); }
+.rds-guide-offer { background: var(--rds-surface-brand-tint); border-radius: var(--rds-radius-lg); padding: var(--rds-space-20) var(--rds-space-24); margin: var(--rds-space-24) 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--rds-space-12); }
 .rds-guide-offer, .rds-guide-offer * { box-sizing: border-box; }
 .rds-guide-offer .rds-guide-offer__title { font-family: "Lora", Georgia, serif !important; font-weight: 600 !important; font-size: calc(var(--rds-guide-text, 17px) * 1.2) !important; line-height: 1.25 !important; color: var(--rds-text-primary) !important; margin: 0 !important; }
 .rds-guide-offer .rds-guide-offer__body { font-family: var(--rds-sans) !important; font-size: var(--rds-guide-text, 17px) !important; line-height: 1.55 !important; color: var(--rds-text-primary) !important; margin: 0 !important; }
