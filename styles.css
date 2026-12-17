@@ -517,8 +517,8 @@ body .header-menu .header-menu-nav-item a, body .header-menu .header-menu-cta a 
 }
 
 /* ---------- Guide offer box and phone bar (Dec 17 2026) ----------
-   Offer box: a Code block placed inside a guide, right after the answer. Copy in blocks/guides/offer-*.html.
-   Phone bar: built by the script in blocks/guides/post-end-injection.html from the offer box's data-bar text.
+   Offer box: added to a guide by blocks/guides/offers.js, right after the answer.
+   Phone bar: built by the same script.
    It shows only on phones, only after the reader scrolls past the box, sits left of the chat bubble, and stays closed once dismissed. */
 .rds-guide-offer { background: var(--rds-surface-brand-tint); border-left: 4px solid var(--rds-brand); border-radius: var(--rds-radius-md); padding: var(--rds-space-20) var(--rds-space-24); margin: var(--rds-space-24) 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--rds-space-12); }
 .rds-guide-offer, .rds-guide-offer * { box-sizing: border-box; }
