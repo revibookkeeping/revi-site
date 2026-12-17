@@ -515,3 +515,22 @@ body .header-menu .header-menu-nav-item a, body .header-menu .header-menu-cta a 
   .rds-ready__pages { gap: var(--rds-space-16); }
   .rds-ready__bar .rds-button, .rds-ready__end .rds-button { width: 100%; }
 }
+
+/* ---------- Guide offer box and phone bar (Dec 17 2026) ----------
+   Offer box: a Code block placed inside a guide, right after the answer. Copy in blocks/guides/offer-*.html.
+   Phone bar: built by the script in blocks/guides/post-end-injection.html from the offer box's data-bar text.
+   It shows only on phones, only after the reader scrolls past the box, sits left of the chat bubble, and stays closed once dismissed. */
+.rds-guide-offer { background: var(--rds-surface-brand-tint); border-left: 4px solid var(--rds-brand); border-radius: var(--rds-radius-md); padding: var(--rds-space-20) var(--rds-space-24); margin: var(--rds-space-24) 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--rds-space-12); }
+.rds-guide-offer, .rds-guide-offer * { box-sizing: border-box; }
+.rds-guide-offer .rds-guide-offer__title { font-family: "Lora", Georgia, serif !important; font-weight: 600 !important; font-size: calc(var(--rds-guide-text, 17px) * 1.2) !important; line-height: 1.25 !important; color: var(--rds-text-primary) !important; margin: 0 !important; }
+.rds-guide-offer .rds-guide-offer__body { font-family: var(--rds-sans) !important; font-size: var(--rds-guide-text, 17px) !important; line-height: 1.55 !important; color: var(--rds-text-primary) !important; margin: 0 !important; }
+.rds-guide-offer .rds-button { font-size: var(--rds-guide-text, 16px); padding: 0.8em 1.4em; }
+.rds-guide-bar { display: none; }
+@media (max-width: 767px) {
+  .rds-guide-bar { display: flex; position: fixed; left: 12px; right: 92px; bottom: 28px; z-index: 2147481999; align-items: center; gap: 8px; background: var(--rds-brand); color: var(--rds-text-on-brand); border-radius: 12px; padding: 10px 8px 10px 14px; font-family: var(--rds-sans); font-weight: 700; font-size: 14px; line-height: 1.3; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); transform: translateY(160%); transition: transform 0.35s ease; }
+  .rds-guide-bar.is-on { transform: none; }
+  .rds-guide-bar__text { flex: 1; }
+  .rds-guide-bar a { flex: none; background: #ffffff; color: var(--rds-text-accent) !important; border-radius: var(--rds-radius-md); padding: 9px 12px; text-decoration: none !important; white-space: nowrap; }
+  .rds-guide-bar button { flex: none; width: 32px; height: 32px; border: 0; background: none; color: var(--rds-text-on-brand); font-size: 20px; line-height: 1; cursor: pointer; }
+}
+@media (prefers-reduced-motion: reduce) { .rds-guide-bar { transition: none; } }

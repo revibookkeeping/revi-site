@@ -6,3 +6,24 @@
   </div>
   <a class="rds-link" href="/guides">More guides for landlords and flippers</a>
 </div>
+<script>
+/* Phone bar for guides that have an offer box (.rds-guide-offer). Text comes from the box's data-bar. */
+(function () {
+  var box = document.querySelector('.rds-guide-offer[data-bar]');
+  if (!box || document.querySelector('.rds-guide-bar')) return;
+  try { if (sessionStorage.getItem('rdsGuideBarClosed')) return; } catch (e) {}
+  var bar = document.createElement('div');
+  bar.className = 'rds-guide-bar';
+  bar.setAttribute('role', 'complementary');
+  bar.innerHTML = '<span class="rds-guide-bar__text"></span><a href="/book-a-call">Book a call</a><button type="button" aria-label="Close">&times;</button>';
+  bar.querySelector('.rds-guide-bar__text').textContent = box.getAttribute('data-bar');
+  document.body.appendChild(bar);
+  var closed = false;
+  function check() { if (!closed) bar.classList.toggle('is-on', box.getBoundingClientRect().bottom < 0); }
+  window.addEventListener('scroll', check, { passive: true });
+  bar.querySelector('button').addEventListener('click', function () {
+    closed = true; bar.classList.remove('is-on');
+    try { sessionStorage.setItem('rdsGuideBarClosed', '1'); } catch (e) {}
+  });
+})();
+</script>
