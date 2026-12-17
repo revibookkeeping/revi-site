@@ -527,7 +527,7 @@ body .header-menu .header-menu-nav-item a, body .header-menu .header-menu-cta a 
 .rds-guide-offer .rds-button { font-size: var(--rds-guide-text, 16px); padding: 0.8em 1.4em; color: var(--rds-text-on-brand) !important; text-decoration: none !important; }
 .rds-guide-bar { display: none; }
 @media (max-width: 767px) {
-  .rds-guide-bar { display: flex; position: fixed; left: 24px; right: 92px; bottom: 24px; height: 60px; z-index: 2147481999; align-items: center; gap: 8px; background: var(--rds-brand); color: var(--rds-text-on-brand); border-radius: 12px; padding: 10px 8px 10px 14px; font-family: var(--rds-sans); font-weight: 700; font-size: 14px; line-height: 1.25; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); transform: translateY(160%); transition: transform 0.35s ease; }
+  .rds-guide-bar { display: flex; position: fixed; left: 24px; right: 92px; bottom: 24px; height: 60px; z-index: 2147481999; box-sizing: border-box; align-items: center; gap: 8px; background: var(--rds-brand); color: var(--rds-text-on-brand); border-radius: 12px; padding: 10px 8px 10px 14px; font-family: var(--rds-sans); font-weight: 700; font-size: 14px; line-height: 1.25; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); transform: translateY(160%); transition: transform 0.35s ease; }
   .rds-guide-bar.is-on { transform: none; }
   /* Same height and bottom edge as the Ask REVI bubble, so their centers line up (bubble: 60px at 24px, 56px at 16px under 600px) */
   .rds-guide-bar__text { flex: 1; }
